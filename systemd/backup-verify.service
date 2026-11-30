@@ -1,0 +1,9 @@
+[Unit]
+Description=Verificar el último backup de restic
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/backup-verify.env
+ExecStart=/usr/local/bin/backup_verify.py --max-age-hours 26 --check --read-data-subset=5%
