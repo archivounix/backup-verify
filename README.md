@@ -4,6 +4,13 @@ Comprueba que el último snapshot de [restic](https://restic.net/) es reciente y
 opcionalmente, verifica la integridad del repositorio. Pensado para un timer de systemd:
 si el backup nocturno no se ejecuta, el servicio falla y salta la alerta.
 
+## Qué demuestra
+
+- Que un backup no se da por bueno hasta que se comprueba.
+- Que sé integrar una verificación en systemd y devolver códigos de salida útiles.
+- Que distingo antigüedad, integridad y error de configuración.
+- Que puedo montar una alerta real, no solo un script.
+
 ## Qué hace
 
 1. Lee `restic snapshots --json` y toma el más reciente.
@@ -49,6 +56,16 @@ El timer se ejecuta a las 06:30 y recupera la ejecución si el equipo estaba apa
 ## Requisitos
 
 Python 3.9+ y `restic` en `PATH`.
+
+## Estado
+
+Probado con **restic en Debian 13** y un timer de systemd en 2026.
+
+## Límites
+
+- Verifica el repositorio, no una restauración completa en un entorno limpio.
+- La prueba de restauración real se documenta aparte.
+- No sustituye una política de copias 3-2-1: comprueba que la copia existe y es íntegra.
 
 ## Licencia
 
